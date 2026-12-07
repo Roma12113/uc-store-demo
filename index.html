@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UC STORE — учебный проект</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#">UC<span>STORE</span></a>
+    <nav><a href="#packs">Пакеты</a><a href="#about">О проекте</a></nav>
+    <a class="cart-link" href="#cart">Корзина <span id="cart-count">0</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">УЧЕБНЫЙ DEMO-ПРОЕКТ</p>
+      <h1>Твой игровой<br><span>магазин</span></h1>
+      <p class="hero-text">Демонстрационный интерфейс магазина игровых пакетов.</p>
+      <a class="primary-button" href="#packs">Посмотреть пакеты</a>
+    </section>
+
+    <section class="section" id="packs">
+      <div class="section-heading">
+        <div><p class="eyebrow">ВЫБЕРИ ПАКЕТ</p><h2>Пакеты UC</h2></div>
+        <p class="muted">Тестовые товары и цены</p>
+      </div>
+      <div class="pack-grid" id="pack-grid"></div>
+    </section>
+
+    <section class="section cart-section" id="cart">
+      <div class="section-heading"><div><p class="eyebrow">ТВОЙ ВЫБОР</p><h2>Корзина</h2></div></div>
+      <div id="cart-items" class="cart-items"><p class="muted">Корзина пока пустая.</p></div>
+      <div class="cart-footer">
+        <strong>Итого: <span id="cart-total">0 ₽</span></strong>
+        <button id="clear-cart" class="secondary-button" type="button">Очистить</button>
+      </div>
+      <form id="demo-form" class="demo-form">
+        <label for="player-id">Тестовый игровой ID</label>
+        <input id="player-id" name="player-id" inputmode="numeric" placeholder="Например, 123456789" maxlength="20">
+        <button class="primary-button" type="submit">Создать демо-заказ</button>
+        <p id="form-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="section about" id="about">
+      <p class="eyebrow">ВАЖНО</p>
+      <h2>Это учебный проект</h2>
+      <p class="muted">UC STORE — независимый демонстрационный макет. Он не связан с PUBG MOBILE или Tencent, не принимает оплату и не начисляет игровую валюту. Все товары и цены вымышлены.</p>
+    </section>
+  </main>
+
+  <footer>UC STORE <span>Учебный проект · 2026</span></footer>
+</body>
+<div class="success-overlay" id="success-modal">
+  <div class="success-window">
+    <div class="success-check">✓</div>
+    <p class="eyebrow">UC STORE</p>
+    <h2>Заказ создан!</h2>
+    <p class="success-description">
+      Твой демонстрационный заказ успешно оформлен.
+    </p>
+    <div class="order-number">
+      НОМЕР ЗАКАЗА
+      <strong id="success-order-number">DEMO-000000</strong>
+    </div>
+    <p class="success-note">
+      Это учебная демонстрация. Оплата и начисление UC не выполняются.
+    </p>
+    <button class="primary-button" id="success-close" type="button">
+      Продолжить покупки
+    </button>
+  </div>
+</div>
+</html>
+/* ===== ПОДСВЕТКА КОРЗИНЫ ===== */
+
+.cart-section.cart-highlight {
+  animation: cartHighlight 0.7s ease;
+}
+
+@keyframes cartHighlight {
+  0% {
+    box-shadow: 0 0 0 rgba(232, 185, 79, 0);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(232, 185, 79, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(232, 185, 79, 0);
+  }
+}
